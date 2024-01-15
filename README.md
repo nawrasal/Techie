@@ -1,4 +1,4 @@
-# DeePref: Deep Reinforcement Learning For Video Prefetching In Content Delivery Networks
+# TransPref: Transformer Based Reinforcement Learning Video Prefetcher In Content Delivery Networks
 
 TransPref is a transformer based deep Reinforcement Learning (RL) agent for video prefetching in Content Delivery Networks (CDNs).
 TransPref compares recent approaches in value-based RL vs. policy gradient RL to solve the prefetching problem at edge networks. We compare Deep Transfomer Q-Networks (DTQN) [DTQN](https://arxiv.org/abs/2206.01078) and Transformer based PPO [TransformerXL as Episodic Memory in Proximal Policy Optimization] (https://github.com/MarcoMeter/episodic-transformer-memory-ppo) in their ability to solve the prefetching problem where transformers are effectively used to encode the agent's history to maximize both the prefetching accuracy and the prefetching coverage.
