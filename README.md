@@ -5,7 +5,7 @@ TransPref compares recent approaches in value-based RL vs. policy gradient RL to
 
 
 Our paper is now publicly available on ....!
-You can read it [here](....).
+You can read it [here](...).
 
 ## Installation
 
