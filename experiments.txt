@@ -1,0 +1,78 @@
+_____________________________________________________
+_____________________________________________________
+
+DRQN:
+
+python TransPref_DTQN.py --envs PrefetchEnv-v0  --model DRQN  --ec 10 --obs-embed 16 --history 100 --context 100 --tuf 10000 --eval-frequency 5000 --eval-episodes 10 --max-episode-steps 100 --save-policy --seed 1 --num-steps 2000000 --buf-size 2000000 --project-name DRQN_ec10 --disable-wandb --verbose
+
+_____________________________________________________
+_____________________________________________________
+
+DTQN:
+
+Gate=Residual or TrXL 
+
+python TransPref_DTQN.py --envs PrefetchEnv-v0  --model DTQN  --ec 10 --obs-embed 16 --history 100 --context 100 --tuf 10000 --gate res --pos none --eval-frequency 5000 --eval-episodes 10 --max-episode-steps 100 --save-policy --seed 1 --num-steps 2000000 --buf-size 2000000 --project-name DTQN_ec10_res --disable-wandb --verbose
+_____________________________________________________
+
+Residual + learned positional encoding 
+
+python TransPref_DTQN.py --envs PrefetchEnv-v0  --model DTQN  --ec 10 --obs-embed 16 --history 100 --context 100 --tuf 10000 --gate res --pos learned --eval-frequency 5000 --eval-episodes 10 --max-episode-steps 100 --save-policy --seed 1 --num-steps 2000000 --buf-size 2000000 --project-name DTQN_ec10_res_learned --disable-wandb --verbose
+_____________________________________________________
+
+Residual + relative positional encoding
+python TransPref_DTQN.py --envs PrefetchEnv-v0  --model DTQN  --ec 10 --obs-embed 16 --history 100 --context 100 --tuf 10000 --gate res --pos sin --eval-frequency 5000 --eval-episodes 10 --max-episode-steps 100 --save-policy --seed 1 --num-steps 2000000 --buf-size 2000000 --project-name DTQN_ec10_res_sin --disable-wandb --verbose
+_____________________________________________________
+
+
+Gate=GRU or GTrXL 
+
+python TransPref_DTQN.py --envs PrefetchEnv-v0  --model DTQN  --ec 10 --obs-embed 16 --history 100 --context 100 --tuf 10000 --gate gru --pos none --eval-frequency 5000 --eval-episodes 10 --max-episode-steps 100 --save-policy --seed 1 --num-steps 2000000 --buf-size 2000000 --project-name DTQN_ec10_gru --disable-wandb --verbose
+_____________________________________________________
+
+GRU + learned positional encoding
+
+python TransPref_DTQN.py --envs PrefetchEnv-v0  --model DTQN  --ec 10 --obs-embed 16 --history 100 --context 100 --tuf 10000 --gate gru --pos learned --eval-frequency 5000 --eval-episodes 10 --max-episode-steps 100 --save-policy --seed 1 --num-steps 2000000 --buf-size 2000000 --project-name DTQN_ec10_gru_learned --disable-wandb --verbose
+_____________________________________________________
+
+GRU + relative positional encoding
+
+python TransPref_DTQN.py --envs PrefetchEnv-v0  --model DTQN  --ec 10 --obs-embed 16 --history 100 --context 100 --tuf 10000 --gate gru --pos sin --eval-frequency 5000 --eval-episodes 10 --max-episode-steps 100 --save-policy --seed 1 --num-steps 2000000 --buf-size 2000000 --project-name DTQN_ec10_gru_sin --disable-wandb --verbose
+_____________________________________________________
+
+_____________________________________________________
+_____________________________________________________
+
+TPPO
+
+Gate=Residual or TrXL
+
+
+python train.py --config configs/prefetchenv.yaml --run-id=TPPO_res
+_____________________________________________________
+
+Residual + learned positional encoding 
+
+python train.py --config configs/prefetchenv.yaml --run-id=TPPO_res_learned
+_____________________________________________________
+
+Residual + relative positional encoding
+
+python train.py --config configs/prefetchenv.yaml --run-id=res_sin
+
+_____________________________________________________
+
+Gate=GRU or GTrXL
+
+python train.py --config configs/prefetchenv.yaml --run-id=gru
+_____________________________________________________
+
+GRU + learned positional encoding
+
+python train.py --config configs/prefetchenv.yaml --run-id=gru_learned
+
+_____________________________________________________
+
+GRU + relative positional encoding
+
+python train.py --config configs/prefetchenv.yaml --run-id=gru_sin

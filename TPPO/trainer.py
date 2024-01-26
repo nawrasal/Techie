@@ -10,7 +10,7 @@ from torch.utils.tensorboard import SummaryWriter
 
 from buffer import Buffer
 from model import ActorCriticModel
-from utils import batched_index_select, create_env, polynomial_decay, process_episode_info, save_train_results
+from utils import batched_index_select, create_env, polynomial_decay, process_episode_info, save_results
 from worker import Worker
 
 class PPOTrainer:
@@ -123,7 +123,7 @@ class PPOTrainer:
             # Store recent episode infos
             episode_infos.extend(sampled_episode_info)
             episode_result = process_episode_info(episode_infos)
-            save_train_results(episode_result, update, self.path, self.config["updates"])
+            save_results(episode_result, update, self.path, self.config["updates"], "train")
 
             # Print training statistics
             if "success" in episode_result:

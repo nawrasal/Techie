@@ -4,7 +4,7 @@ import torch
 
 from docopt import docopt
 from model import ActorCriticModel
-from utils import create_env
+from utils import create_env, save_results
 
 def init_transformer_memory(trxl_conf, max_episode_steps, device):
     """Returns initial tensors for the episodic memory of the transformer.
@@ -37,6 +37,7 @@ def main():
     Options:
         --model=<path>              Specifies the path to the trained model [default: ./models/run.nn].
     """
+    eval_episodes = 10
     options = docopt(_USAGE)
     model_path = options["--model"]
 
@@ -57,40 +58,42 @@ def main():
     model.eval()
     
     # Run and render episode
-    done = False
-    episode_rewards = []
-    memory, memory_mask, memory_indices = init_transformer_memory(config["transformer"], env.max_episode_steps, device)
-    memory_length = config["transformer"]["memory_length"]
-    t = 0
-    obs = env.reset()
-    while not done:
-        # Prepare observation and memory
-        obs = torch.tensor(np.expand_dims(obs, 0), dtype=torch.float32, device=device)
-        in_memory = memory[0, memory_indices[t].unsqueeze(0)]
-        t_ = max(0, min(t, memory_length - 1))
-        mask = memory_mask[t_].unsqueeze(0)
-        indices = memory_indices[t].unsqueeze(0)
-        # Render environment
+    for i in range(eval_episodes):
+        done = False
+        episode_rewards = []
+        memory, memory_mask, memory_indices = init_transformer_memory(config["transformer"], env.max_episode_steps, device)
+        memory_length = config["transformer"]["memory_length"]
+        t = 0
+        obs = env.reset()
+        while not done:
+            # Prepare observation and memory
+            obs = torch.tensor(np.expand_dims(obs, 0), dtype=torch.float32, device=device)
+            in_memory = memory[0, memory_indices[t].unsqueeze(0)]
+            t_ = max(0, min(t, memory_length - 1))
+            mask = memory_mask[t_].unsqueeze(0)
+            indices = memory_indices[t].unsqueeze(0)
+            # Render environment
+            env.render()
+            # Forward model
+            policy, value, new_memory = model(obs, in_memory, mask, indices)
+            memory[:, t] = new_memory
+            # Sample action
+            action = []
+            for action_branch in policy:
+                action.append(action_branch.sample().item())
+            # Step environemnt
+            obs, reward, done, info = env.step(int(action[0]))
+            episode_rewards.append(reward)
+            save_results(info, i, "./summaries/", eval_episodes, "eval")
+            t += 1
+        
+        # after done, render last state
         env.render()
-        # Forward model
-        policy, value, new_memory = model(obs, in_memory, mask, indices)
-        memory[:, t] = new_memory
-        # Sample action
-        action = []
-        for action_branch in policy:
-            action.append(action_branch.sample().item())
-        # Step environemnt
-        obs, reward, done, info = env.step(action)
-        episode_rewards.append(reward)
-        t += 1
-    
-    # after done, render last state
-    env.render()
 
-    print("Episode length: " + str(info["length"]))
-    print("Episode reward: " + str(info["reward"]))
+        print("Episode length: " + str(info["length"]))
+        print("Episode reward: " + str(info["reward"]))
 
-    env.close()
+        env.close()
 
 if __name__ == "__main__":
     main()

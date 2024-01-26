@@ -164,15 +164,15 @@ class PrefetchEnv(gym.Env):
             #self.timeliness[user_request_idx] = 0
             #calc reward
             if self.no_prefetching_flag==True:
-                reward= 2.0
+                reward= 20.0
             else:
                 if user_request_idx == action:
                     #add prefetching cost reward = - prefetching cost
                     latency = self.calc_metrics(user_request_row)
-                    reward= 2.0 -latency
+                    reward= 20.0 -latency
                     #self.edge_storage_LRU[user_request]   #make that item a MRU (Most Recently Used)
                 else:
-                    reward = 2.0
+                    reward = 20.0
 
         else:
             # print("cache miss")

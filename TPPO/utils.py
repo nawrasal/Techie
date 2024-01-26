@@ -128,9 +128,12 @@ class Module(nn.Module):
 
 
 ###############Prefetch##################
-def save_train_results(metrics, i_episode, policy_path, num_episodes):
+def save_results(metrics, i_episode, policy_path, num_episodes, mode):
+    if mode == "eval":
+        path = policy_path + "TPPO_eval_results"
+    else:
+        path = policy_path + "TPP_train_results"
     metrics_np = np.array(metrics, dtype=object)
-    path = policy_path + "train_results"
     if os.path.exists(path + ".npy"):
         results = np.load(path + ".npy", allow_pickle=True)
     else:
