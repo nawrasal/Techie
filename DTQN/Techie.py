@@ -260,14 +260,13 @@ def evaluate(
         latency_std = np.std(info["latency"])
         total_reward += ep_reward
         total_steps += agent.context.timestep
-
         rewards.append([reward_mean, reward_std])
         acc.append([accuracy_mean, accuracy_std])
         cov.append([coverage_mean, coverage_std])
         aggr.append([aggr_mean, aggr_std])
         latency_list.append([latency_mean, latency_std])
 
-        if info.get("is_success", False) or ep_reward > 0:
+        if info.get("is_success", False) or info.get("success", False) or ep_reward > 0:
             num_successes += 1
 
     # Set networks back to train mode
@@ -601,4 +600,5 @@ def run_experiment(args):
 
 
 if __name__ == "__main__":
+    print(torch.cuda.is_available())
     run_experiment(get_args())

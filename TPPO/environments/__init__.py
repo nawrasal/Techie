@@ -6,6 +6,7 @@ from gym.envs.registration import register
 register(
      id="PrefetchEnv-v0",
      entry_point="environments.prefetchenv:PrefetchEnv",
-     max_episode_steps=100,
+     max_episode_steps=1000,
      kwargs={"ec":10},
 )
+

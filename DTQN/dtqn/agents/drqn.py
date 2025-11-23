@@ -8,7 +8,7 @@ from dtqn.agents.dqn import DqnAgent, TrainMode
 from dtqn.buffers.replay_buffer import ReplayBuffer
 from utils.context import Context
 from utils.random import RNG
-
+import numpy as np
 
 class DrqnAgent(DqnAgent):
     # noinspection PyTypeChecker
@@ -139,6 +139,7 @@ class DrqnAgent(DqnAgent):
         # Rewards/dones start as [batch-size x context-len x 1], squeeze to [batch-size x context-len]
         rewards = torch.as_tensor(rewards, dtype=torch.float32, device=self.device)
         dones = torch.as_tensor(dones, dtype=torch.long, device=self.device)
+        episode_lengths = np.asarray(episode_lengths, dtype= np.int16)
         episode_lengths = torch.as_tensor(
             episode_lengths, dtype=torch.long, device=torch.device("cpu")
         ).squeeze()

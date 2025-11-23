@@ -103,7 +103,7 @@ class PPOTrainer:
         """Runs the entire training logic from sampling data to optimizing the model. Only the final model is saved."""
         print("Step 6: Starting training using " + str(self.device))
         # Store episode results for monitoring statistics
-        episode_infos = deque(maxlen=100)
+        episode_infos = deque(maxlen=500)
 
         for update in range(self.config["updates"]):
             # Decay hyperparameters polynomially based on the provided config
@@ -126,12 +126,14 @@ class PPOTrainer:
             save_results(episode_result, update, self.path, self.config["updates"], "train")
 
             # Print training statistics
-            if "success" in episode_result:
-                result = "{:4} reward={:.2f} std={:.2f} length={:.1f}  accuracy={:.2f} coverage={:.2f} aggr={:.2f} success={:.2f}".format(
-                    update, episode_result["reward_mean"], episode_result["reward_std"], episode_result["length_mean"], episode_result["accuracy_mean"], episode_result["coverage_mean"], episode_result["aggr_mean"], episode_result["success_mean"])
-            else:
-                result = "{:4} reward={:.2f} std={:.2f} length={:.1f}  accuracy={:.2f} coverage={:.2f} aggr={:.2f}".format(
-                    update, episode_result["reward_mean"], episode_result["reward_std"], episode_result["length_mean"], episode_result["accuracy_mean"], episode_result["coverage_mean"], episode_result["aggr_mean"])
+            #print(episode_result)
+            # if "success" in episode_result:
+            #     result = "{:4} reward={:.2f} std={:.2f} length={:.1f}  accuracy={:.2f} coverage={:.2f} aggr={:.2f} success={:.2f}".format(
+            #         update, episode_result["reward_mean"], episode_result["reward_std"], episode_result["length_mean"], episode_result["accuracy_mean"], episode_result["coverage_mean"], episode_result["aggr_mean"], episode_result["success_mean"])
+            # else:
+            #print(episode_result)
+            result = "{:4} reward={:.2f} std={:.2f} length={:.1f}  accuracy={:.2f} coverage={:.2f} aggr={:.2f} latency={:.2f}".format(
+                update, episode_result["reward_mean"], episode_result["reward_std"], episode_result["length_mean"], episode_result["accuracy_mean"], episode_result["coverage_mean"], episode_result["aggr_mean"], episode_result["latency_mean"])
             print(result)
 
             # Write training statistics to tensorboard

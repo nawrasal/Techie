@@ -5,6 +5,7 @@ import torch
 from docopt import docopt
 from model import ActorCriticModel
 from utils import create_env, save_results
+from yaml_parser import YamlParser
 
 def init_transformer_memory(trxl_conf, max_episode_steps, device):
     """Returns initial tensors for the episodic memory of the transformer.
@@ -36,6 +37,7 @@ def main():
     
     Options:
         --model=<path>              Specifies the path to the trained model [default: ./models/run.nn].
+        --config=<path>             Specifies the path to the config 
     """
     eval_episodes = 10
     options = docopt(_USAGE)
@@ -47,6 +49,9 @@ def main():
 
     # Load model and config
     state_dict, config = pickle.load(open(model_path, "rb"))
+
+    # Parse the yaml config file. The result is a dictionary, which is passed to the trainer.
+    config = YamlParser(options["--config"]).get_config()
 
     # Instantiate environment
     env = create_env(config["environment"], render=True)
@@ -63,6 +68,7 @@ def main():
         episode_rewards = []
         memory, memory_mask, memory_indices = init_transformer_memory(config["transformer"], env.max_episode_steps, device)
         memory_length = config["transformer"]["memory_length"]
+        #print(memory_length)
         t = 0
         obs = env.reset()
         while not done:
@@ -86,10 +92,13 @@ def main():
             episode_rewards.append(reward)
             save_results(info, i, "./summaries/", eval_episodes, "eval")
             t += 1
+            #print(t)
+            #print(done)
         
         # after done, render last state
         env.render()
 
+        #print(info)
         print("Episode length: " + str(info["length"]))
         print("Episode reward: " + str(info["reward"]))
 

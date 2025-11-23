@@ -32,7 +32,6 @@ def make_env(id_or_path: str, max_episode_steps, ec=10) -> GymEnvironment:
     try:
         print("Loading using gym.make")
         if id_or_path == "PrefetchEnv-v0":
-            print(ec)
             env = gym.make(id_or_path, max_episode_steps=max_episode_steps, ec=ec)
         else:
             env = gym.make(id_or_path)

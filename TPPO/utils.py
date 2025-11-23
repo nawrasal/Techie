@@ -88,6 +88,7 @@ def process_episode_info(episode_info:list) -> dict:
     Returns:
         {dict} -- Processed episode results (computes the mean and std for most available keys)
     """
+    #print(episode_info)
     result = {}
     if len(episode_info) > 0:
         for key in episode_info[0].keys():
@@ -132,7 +133,7 @@ def save_results(metrics, i_episode, policy_path, num_episodes, mode):
     if mode == "eval":
         path = policy_path + "TPPO_eval_results"
     else:
-        path = policy_path + "TPP_train_results"
+        path = policy_path + "TPPO_train_results"
     metrics_np = np.array(metrics, dtype=object)
     if os.path.exists(path + ".npy"):
         results = np.load(path + ".npy", allow_pickle=True)

@@ -1,17 +1,16 @@
-# TransPref: Transformer Based Reinforcement Learning Video Prefetcher In Content Delivery Networks
+# Techie: Tackling Video Prefetching at Edge Networks as POMDP Via an Intrinsically Motivated RL Agent
 
-TransPref is a transformer based deep Reinforcement Learning (RL) agent for video prefetching in Content Delivery Networks (CDNs).
-TransPref compares recent approaches in value-based RL vs. policy gradient RL to solve the prefetching problem at edge networks. We compare Deep Transfomer Q-Networks (DTQN) [DTQN](https://arxiv.org/abs/2206.01078) and Transformer based PPO [TransformerXL as Episodic Memory in Proximal Policy Optimization] (https://github.com/MarcoMeter/episodic-transformer-memory-ppo) in their ability to solve the prefetching problem where transformers are effectively used to encode the agent's history to maximize both the prefetching accuracy and the prefetching coverage.
+Techie is a transformer based deep Reinforcement Learning (RL) agent for video prefetching in Content Delivery Networks (CDNs). Techie is intrinsically motivated to maximize a long-term cumulative reward (i.e., return).
+The paper compares recent approaches in value-based RL vs. policy gradient RL to solve the prefetching problem at edge networks. We compare Deep Transfomer Q-Networks (DTQN) [DTQN](https://arxiv.org/abs/2206.01078) and Transformer-based PPO [TransformerXL as Episodic Memory in Proximal Policy Optimization] (https://github.com/MarcoMeter/episodic-transformer-memory-ppo) in their ability to solve the prefetching problem where transformers are effectively used to encode the agent's history to balance between the prefetching accuracy and the prefetching coverage.
 
 
-Our paper is now publicly available on ....!
-You can read it [here](...).
+You can read it [here](https://dl.acm.org/doi/pdf/10.1145/3726302.3730089).
 
 ## Installation
 
 To run our code, you must first set up your environment.
-We recommend using `anaconda` with `pip` to set up a virtual environment and dependency manager.
-For our experiments, we use `python3.10`; while other versions of python will probably work, they are untested and we cannot guarantee the same performance.
+We recommend using `anaconda` with `pip` to set up a virtual environment and a dependency manager.
+For our experiments, we used `python3.10`; while other versions of python will probably work, they are untested and we cannot guarantee the same performance.
 
 
 ### Creating Environment
@@ -19,8 +18,8 @@ For our experiments, we use `python3.10`; while other versions of python will pr
 First, create a conda environement with `python3.10`, then install the required dependencies. This can be done with:
 
 ```bash
-conda create -n DeePref python=3.10
-conda activate DeePref
+conda create -n Techie python=3.10
+conda activate Techie
 pip install -r requirements.txt
 ```
 ### Installing Pytorch
@@ -39,7 +38,7 @@ conda install pytorch==2.1.0 torchvision==0.16.0 torchaudio==2.1.0 cpuonly -c py
 
 ## Running Experiments
 
-We used a minimalist approach to modify both DTQN and Transformer-PPO source codes.We created two subdirectories (i.e., DTQN and TPPO) to run TransPref with DRQN, DTQN, and Transfomer-PPO. The licenses are kept as-is for each subdirectory. To train and evaluate TransPref, please visit 'DTQN' or 'TPPO' subdirectories for more instructions.
+We used a minimalist approach to modify both DTQN and Transformer-PPO source codes. We created two subdirectories (i.e., DTQN and TPPO) to run Techie with DRQN, DTQN, and Transfomer-PPO. The licenses are kept as-is for each subdirectory. To train and evaluate Techie, please visit 'DTQN' or 'TPPO' subdirectories for more instructions.
 
 
 ## Citing TransPref
@@ -47,5 +46,11 @@ We used a minimalist approach to modify both DTQN and Transformer-PPO source cod
 To cite this paper/code in publications, please use the following bibtex:
 
 ```bibtex
-....................
+@inproceedings{alkassab2025techie,
+  title={Techie: Tackling Video Prefetching at Edge Networks as POMDP Via an Intrinsically Motivated RL Agent},
+  author={Alkassab, Nawras and Huang, Chin-Tser and Lorido Botran, Tania},
+  booktitle={Proceedings of the 48th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  pages={948--957},
+  year={2025}
+}
 ```
