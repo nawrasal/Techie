@@ -41,7 +41,7 @@ conda install pytorch==2.1.0 torchvision==0.16.0 torchaudio==2.1.0 cpuonly -c py
 We used a minimalist approach to modify both DTQN and Transformer-PPO source codes. We created two subdirectories (i.e., DTQN and TPPO) to run Techie with DRQN, DTQN, and Transfomer-PPO. The licenses are kept as-is for each subdirectory. To train and evaluate Techie, please visit 'DTQN' or 'TPPO' subdirectories for more instructions.
 
 
-## Citing TransPref
+## Citing Techie
 
 To cite this paper/code in publications, please use the following bibtex:
 
